@@ -1,0 +1,80 @@
+/* Painel · casca. Mesmo molde do Abracadabra: topo escuro + barra de abas embaixo no celular/tablet,
+ * menu lateral escuro no computador. A barra de abas gruda na base da tela enquanto o painel está à vista. */
+.admin { background: var(--grafite); padding: 8px 0 56px; color: var(--branco); }
+.admin-faixa {
+  margin-bottom: 16px; padding-top: 24px;
+  border-top: 1px dashed var(--linha-escura); color: var(--texto-claro-2); font-size: 14px;
+}
+.admin-faixa .i { color: var(--lima); margin-right: 4px; }
+#admin-titulo { color: var(--branco); font-weight: 600; }
+
+.painel {
+  min-height: 560px; overflow: clip; color: var(--grafite);
+  background: var(--cinza); border: 1px solid var(--linha-escura); border-radius: 24px;
+}
+.painel-logado { display: grid; }
+.pn-lateral { display: none; }
+.pn-corpo { display: flex; flex-direction: column; min-width: 0; }
+
+/* Marca do painel */
+.pn-marca { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+.pn-marca svg { width: 38px; height: 38px; flex: none; }
+.pn-marca span { display: grid; line-height: 1.1; }
+.pn-marca small { font-size: 12px; color: var(--texto-claro-2); font-weight: 500; }
+
+/* Topo (celular e tablet) */
+.pn-topo {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 64px; padding: 10px 16px; background: var(--grafite); color: var(--branco);
+}
+.pn-topo-acao {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--linha-escura); border-radius: 999px; background: none; color: var(--branco); font-weight: 600; cursor: pointer;
+}
+
+/* Tela */
+.pn-tela { flex: 1; padding: 20px 16px 28px; }
+.pn-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 6px; }
+.pn-cab h2 { font-size: 26px; font-weight: 600; line-height: 1.15; }
+.pn-cab h2:focus { outline: none; }
+.selo-demo {
+  padding: 3px 10px; border: 1px dashed var(--grafite); border-radius: 999px;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+}
+
+/* Barra de abas (celular e tablet) */
+.pn-abas {
+  position: sticky; bottom: 0; z-index: 6;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--branco); border-top: 1px solid var(--grafite);
+}
+.pn-aba {
+  display: grid; justify-items: center; gap: 2px; min-height: 58px; padding: 4px 2px;
+  font-size: 11.5px; font-weight: 600; text-decoration: none; color: var(--texto-2); text-align: center;
+}
+.pn-aba-ic { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; transition: background-color .15s; }
+.pn-aba-ic .i { width: 22px; height: 22px; }
+.pn-aba[aria-current='page'] { color: var(--grafite); }
+.pn-aba[aria-current='page'] .pn-aba-ic { background: var(--lima); }
+
+/* Computador: menu lateral */
+@media (min-width: 1024px) {
+  .painel-logado { grid-template-columns: 250px 1fr; }
+  .pn-lateral {
+    display: flex; flex-direction: column; gap: 24px; padding: 24px 16px;
+    background: var(--grafite); color: var(--branco); border-right: 1px solid var(--linha-escura);
+  }
+  .pn-lateral nav { display: grid; gap: 4px; }
+  .pn-lateral-pe { display: grid; gap: 4px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--linha-escura); }
+  .pn-link {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 0 14px;
+    border: 0; border-radius: 12px; background: none; color: #cfd0d8; font-weight: 500; font-size: 16px; text-decoration: none; text-align: left; cursor: pointer;
+  }
+  .pn-link:hover { background: var(--grafite-2); color: var(--branco); }
+  .pn-link[aria-current='page'] { background: var(--lima); color: var(--grafite); font-weight: 600; }
+  .pn-link-ic { display: grid; }
+  .pn-topo, .pn-abas { display: none; }
+  .pn-tela { padding: 32px 36px 40px; }
+  .pn-cab h2 { font-size: 32px; }
+}

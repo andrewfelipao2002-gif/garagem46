@@ -1,0 +1,24 @@
+/* Painel · login de demonstração. Celular: apresentação escura em cima, formulário embaixo. Computador: lado a lado. */
+.login { display: grid; }
+.login-marca { display: grid; gap: 14px; align-content: center; padding: 28px 22px; background: var(--grafite); color: var(--branco); }
+.login-moto { width: 150px; height: 83px; }
+.login-marca h2 { font-size: 28px; font-weight: 600; }
+.login-marca p { color: #cfd0d8; }
+.login-marca ul { display: grid; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.login-marca li { display: flex; gap: 8px; align-items: flex-start; }
+.login-marca li .i { color: var(--lima); margin-top: 2px; }
+
+.login-form { display: grid; gap: 16px; align-content: start; padding: 26px 22px 30px; }
+.login-form h3 { font-size: 24px; }
+.login-demo {
+  display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px;
+  border: 1px solid #e8cf73; border-radius: 14px; background: #fff6d6; font-size: 14.5px;
+}
+.login-demo code { padding: 1px 5px; border-radius: 5px; background: var(--branco); font-size: 13.5px; word-break: break-all; }
+.login-form .botao { width: 100%; }
+
+@media (min-width: 900px) {
+  .login { grid-template-columns: 1fr 1fr; min-height: 560px; }
+  .login-marca { padding: 48px; }
+  .login-form { align-content: center; padding: 48px; }
+}

@@ -1,0 +1,15 @@
+/* Painel · Mais: formulário de preços e lista de regras. */
+.precos { display: grid; gap: 18px; }
+.precos fieldset { display: grid; }
+.precos legend { margin-bottom: 4px; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-2); }
+.preco-campo { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--cinza-2); }
+.preco-campo small { color: var(--texto-2); }
+.preco-input { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.preco-input input {
+  width: 92px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--grafite); border-radius: 10px;
+  background: var(--branco); font-size: 16px; font-weight: 600; text-align: right;
+}
+.preco-input input:focus { outline: 3px solid var(--lima-escuro); }
+.precos-botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.regras { display: grid; gap: 8px; margin: 0; padding-left: 18px; font-size: 14.5px; }
+@media (min-width: 1024px) { .precos { grid-template-columns: 1fr 1fr; gap: 28px; } .precos-botoes { grid-column: 1 / -1; } }

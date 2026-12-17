@@ -1,0 +1,43 @@
+/* Antes e depois: bloco escuro (os "case studies" do Positivus) com comparador arrastável.
+ * A foto original tem o antes em cima e o depois embaixo; cada camada mostra uma metade. */
+.resultado {
+  display: grid; gap: 28px; padding: 14px;
+  border-radius: var(--r-card); background: var(--grafite); color: var(--branco);
+}
+.comparador {
+  position: relative; aspect-ratio: 720 / 640; border-radius: calc(var(--r-card) - 10px); overflow: hidden;
+  user-select: none; touch-action: pan-y;
+}
+.comparador-img { position: absolute; inset: 0; background: url('../../../assets/img/antes-depois-escape.jpg') no-repeat; background-size: 100% 200%; }
+.comparador-antes { background-position: 0 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.comparador-depois { background-position: 0 100%; }
+.comparador-rotulo {
+  position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; pointer-events: none;
+  background: var(--grafite); color: var(--branco);
+}
+.comparador-rotulo-antes { left: 14px; }
+.comparador-rotulo-depois { right: 14px; background: var(--lima); color: var(--grafite); }
+.comparador-linha { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--lima); pointer-events: none; }
+.comparador-linha span {
+  position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  border-radius: 50%; background: var(--lima); border: 3px solid var(--grafite);
+}
+.comparador-linha span::before, .comparador-linha span::after {
+  content: ''; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px; border: 6px solid transparent;
+}
+.comparador-linha span::before { left: 3px; border-right-color: var(--grafite); }
+.comparador-linha span::after { right: 3px; border-left-color: var(--grafite); }
+.comparador-controle { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.comparador:has(.comparador-controle:focus-visible) { outline: 3px solid var(--lima); outline-offset: 3px; }
+
+.resultado-texto { display: grid; gap: 24px; padding: 0 10px 12px; }
+.resultado-texto > div + div { padding-top: 24px; border-top: 1px solid var(--linha-escura); }
+.resultado-texto h3 { font-size: 22px; font-weight: 600; }
+.resultado-texto p { margin-top: 8px; color: #cfd0d8; }
+.resultado-preco b { color: var(--lima); }
+.resultado-texto .botao { justify-self: start; margin-top: 4px; }
+
+@media (min-width: 900px) {
+  .resultado { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 28px; gap: 44px; }
+  .resultado-texto { padding: 0 24px 0 0; }
+}

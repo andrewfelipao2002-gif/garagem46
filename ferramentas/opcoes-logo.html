@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Garagem 46 · 3 opções de logo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --lima: #b9ff66; --grafite: #191a23; --branco: #fff; --cinza: #b8b9c4; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: 'Space Grotesk', sans-serif; background: #ececec; }
+    .folha { width: 1800px; padding: 56px; display: grid; gap: 36px; background: #ececec; }
+    .folha > h1 { font-size: 40px; color: var(--grafite); }
+    .folha > h1 small { display: block; margin-top: 6px; font-size: 20px; font-weight: 500; color: #555; }
+    .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .opcao { display: grid; gap: 16px; }
+    .rotulo { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; color: var(--grafite); }
+    .rotulo span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--grafite); color: var(--lima); }
+    .descricao { font-size: 17px; color: #444; min-height: 48px; }
+    .palco { display: grid; place-items: center; height: 470px; border-radius: 28px; background: var(--grafite); }
+    .palco.claro { height: 170px; background: var(--branco); border: 1px solid #d5d5d5; }
+    .usos { display: grid; grid-template-columns: 1fr 170px; gap: 16px; }
+    .avatar { width: 170px; height: 170px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--grafite); }
+
+    /* Nome (comum às três) */
+    .nome { display: grid; line-height: 1; color: var(--branco); }
+    .nome b { font-weight: 700; letter-spacing: -0.03em; display: flex; align-items: center; gap: .14em; }
+    .nome b i { font-style: normal; padding: .05em .16em 0; border-radius: .16em; background: var(--lima); color: var(--grafite); }
+    .nome small { margin-top: .5em; margin-right: -.45em; font-weight: 500; letter-spacing: .45em; text-transform: uppercase; color: var(--cinza); }
+    .claro .nome { color: var(--grafite); }
+    .claro .nome small { color: #4b4c57; }
+
+    /* A · Esportiva: moto em cima, nome embaixo */
+    .a { display: grid; justify-items: center; gap: 22px; }
+    .a svg { width: 430px; height: 230px; }
+    .a .nome { justify-items: center; }
+    .a .nome b { font-size: 70px; } .a .nome small { font-size: 18px; }
+    .claro .a { grid-auto-flow: column; gap: 18px; }
+    .claro .a svg { width: 190px; height: 102px; }
+    .claro .a .nome { justify-items: start; } .claro .a .nome b { font-size: 46px; } .claro .a .nome small { font-size: 12px; }
+
+    /* B · Garagem: selo + nome ao lado */
+    .b { display: flex; align-items: center; gap: 26px; }
+    .b svg { width: 220px; height: 220px; flex: none; }
+    .b .nome b { font-size: 64px; } .b .nome small { font-size: 16px; }
+    .claro .b svg { width: 120px; height: 120px; } .claro .b .nome b { font-size: 46px; } .claro .b .nome small { font-size: 12px; }
+
+    /* C · De frente: emblema redondo + nome embaixo */
+    .c { display: grid; justify-items: center; gap: 22px; }
+    .c svg { width: 250px; height: 250px; }
+    .c .nome { justify-items: center; } .c .nome b { font-size: 66px; } .c .nome small { font-size: 17px; }
+    .claro .c { grid-auto-flow: column; gap: 18px; }
+    .claro .c svg { width: 120px; height: 120px; }
+    .claro .c .nome { justify-items: start; } .claro .c .nome b { font-size: 46px; } .claro .c .nome small { font-size: 12px; }
+
+    .avatar svg { width: 128px; height: 128px; }
+    .avatar .moto-a { width: 150px; height: 82px; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <!-- A · moto esportiva de perfil -->
+    <symbol id="moto-a" viewBox="0 0 240 130">
+      <g stroke="#B9FF66" stroke-width="5" stroke-linecap="round">
+        <path d="M6 58h22M2 70h20M10 82h16" />
+      </g>
+      <path d="M100 80 55 96" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+      <path d="M177 58 190 96" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+      <path d="M30 50 62 54 92 42 128 40 150 30 170 26 198 44 206 58 178 62 150 79 104 83 84 73 60 67 38 63Z" fill="#fff" />
+      <path d="M150 30 170 26 198 44 185 46 166 34Z" fill="#B9FF66" />
+      <path d="M108 54h30" stroke="#191A23" stroke-width="4" stroke-linecap="round" />
+      <circle cx="55" cy="96" r="25" fill="none" stroke="#fff" stroke-width="9" />
+      <circle cx="190" cy="96" r="25" fill="none" stroke="#fff" stroke-width="9" />
+      <circle cx="55" cy="96" r="7" fill="#B9FF66" />
+      <circle cx="190" cy="96" r="7" fill="#B9FF66" />
+    </symbol>
+
+    <!-- B · garagem com "46" no telhado e a moto na porta -->
+    <symbol id="garagem-b" viewBox="0 0 120 120">
+      <path d="M8 46 60 10l52 36v62a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#191A23" stroke="#B9FF66" stroke-width="5" stroke-linejoin="round" />
+      <text x="60" y="41" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#B9FF66">46</text>
+      <rect x="20" y="52" width="80" height="54" rx="3" fill="#24252f" />
+      <g stroke="#3a3b48" stroke-width="2"><path d="M20 62h80M20 72h80M20 82h80M20 92h80" /></g>
+      <g transform="translate(23 70) scale(.31)">
+        <path d="M100 80 55 96" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+        <path d="M177 58 190 96" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+        <path d="M30 50 62 54 92 42 128 40 150 30 170 26 198 44 206 58 178 62 150 79 104 83 84 73 60 67 38 63Z" fill="#fff" />
+        <path d="M150 30 170 26 198 44 185 46 166 34Z" fill="#B9FF66" />
+        <circle cx="55" cy="96" r="25" fill="#24252f" stroke="#fff" stroke-width="11" />
+        <circle cx="190" cy="96" r="25" fill="#24252f" stroke="#fff" stroke-width="11" />
+        <circle cx="55" cy="96" r="8" fill="#B9FF66" /><circle cx="190" cy="96" r="8" fill="#B9FF66" />
+      </g>
+    </symbol>
+
+    <!-- C · moto de frente com o "46" na placa de corrida -->
+    <symbol id="frente-c" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="#191A23" stroke="#B9FF66" stroke-width="6" />
+      <g stroke="#fff" stroke-width="4" stroke-linecap="round">
+        <path d="M40 37 33 25M80 37l7-12" />
+      </g>
+      <ellipse cx="31" cy="22" rx="7" ry="4.2" fill="#fff" />
+      <ellipse cx="89" cy="22" rx="7" ry="4.2" fill="#fff" />
+      <path d="M22 40h76" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+      <path d="M17 40h9M94 40h9" stroke="#B9FF66" stroke-width="8" stroke-linecap="round" />
+      <path d="M40 36q20-13 40 0l-4 26q-16 7-32 0Z" fill="#fff" />
+      <circle cx="60" cy="43" r="7.5" fill="#B9FF66" stroke="#191A23" stroke-width="2.5" />
+      <rect x="45" y="52" width="30" height="15" rx="3.5" fill="#B9FF66" />
+      <text x="60" y="64" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="#191A23">46</text>
+      <path d="M49 66 51 88M71 66 69 88" stroke="#fff" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M45 84q15-7 30 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+      <rect x="52.5" y="82" width="15" height="28" rx="7.5" fill="#191A23" stroke="#fff" stroke-width="4" />
+      <path d="M60 88v16" stroke="#B9FF66" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4" />
+    </symbol>
+  </svg>
+
+  <div class="folha" data-exportar="opcoes-logo">
+    <h1>Garagem 46 · 3 opções de logo<small>Cada opção no fundo escuro, no fundo claro e como foto de perfil do Instagram.</small></h1>
+    <div class="opcoes">
+      <section class="opcao">
+        <p class="rotulo"><span>A</span>Esportiva</p>
+        <p class="descricao">Moto esportiva de perfil com linhas de velocidade. Direta e com cara de pista.</p>
+        <div class="palco"><div class="a"><svg><use href="#moto-a" /></svg><span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span></div></div>
+        <div class="usos">
+          <div class="palco claro"><div class="a"><svg><use href="#moto-a" /></svg><span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span></div></div>
+          <div class="avatar"><svg class="moto-a"><use href="#moto-a" /></svg></div>
+        </div>
+      </section>
+      <section class="opcao">
+        <p class="rotulo"><span>B</span>Garagem</p>
+        <p class="descricao">Selo em forma de garagem: o 46 no telhado e a moto na porta. Conta o nome em um símbolo.</p>
+        <div class="palco"><div class="b"><svg><use href="#garagem-b" /></svg><span class="nome"><b>GARAGEM</b><small>motorcycle wash</small></span></div></div>
+        <div class="usos">
+          <div class="palco claro"><div class="b"><svg><use href="#garagem-b" /></svg><span class="nome"><b>GARAGEM</b><small>motorcycle wash</small></span></div></div>
+          <div class="avatar"><svg><use href="#garagem-b" /></svg></div>
+        </div>
+      </section>
+      <section class="opcao">
+        <p class="rotulo"><span>C</span>De frente</p>
+        <p class="descricao">Moto vista de frente, com o 46 na placa de corrida. Fica forte até bem pequena.</p>
+        <div class="palco"><div class="c"><svg><use href="#frente-c" /></svg><span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span></div></div>
+        <div class="usos">
+          <div class="palco claro"><div class="c"><svg><use href="#frente-c" /></svg><span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span></div></div>
+          <div class="avatar"><svg><use href="#frente-c" /></svg></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

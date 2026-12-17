@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Garagem 46 · Marca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Folha da marca: cada bloco com data-exportar vira um PNG em assets/marca/ (ferramentas/gerar-imagens.js). */
+    :root { --lima: #b9ff66; --grafite: #191a23; --branco: #fff; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: 'Space Grotesk', sans-serif; background: #ddd; padding: 40px; display: grid; gap: 40px; justify-items: start; }
+    .peca { display: inline-flex; }
+
+    .lockup { display: inline-flex; align-items: center; gap: 36px; padding: 70px 90px; }
+    .lockup svg { width: 330px; height: 182px; flex: none; }
+    .nome { display: grid; line-height: 1; }
+    .nome b { font-size: 118px; font-weight: 700; letter-spacing: -0.03em; display: flex; align-items: center; gap: 18px; }
+    .nome b i {
+      font-style: normal; padding: 6px 18px 2px; border-radius: 18px; background: var(--lima); color: var(--grafite);
+      letter-spacing: -0.02em;
+    }
+    .nome small { margin-top: 16px; margin-right: -0.47em; font-size: 31px; font-weight: 500; letter-spacing: .47em; text-transform: uppercase; }
+
+    .escuro { background: var(--grafite); color: var(--branco); }
+    .escuro .nome small { color: #b8b9c4; }
+    .claro { background: var(--branco); color: var(--grafite); }
+    .claro .nome small { color: #4b4c57; }
+    .transparente { background: transparent; color: var(--grafite); }
+
+    .vertical { flex-direction: column; text-align: center; gap: 40px; padding: 90px 110px; }
+    .vertical svg { width: 560px; height: 308px; }
+    .vertical .nome { justify-items: center; }
+
+    /* Avatar do Instagram: 1080 × 1080, tudo dentro do círculo de recorte. */
+    .avatar {
+      width: 1080px; height: 1080px; display: grid; place-items: center; align-content: center; gap: 30px;
+      background: radial-gradient(circle at 50% 42%, #2a2b36 0%, var(--grafite) 62%); color: var(--branco);
+    }
+    .avatar svg { width: 700px; height: 385px; filter: drop-shadow(0 16px 0 rgba(0, 0, 0, .35)); }
+    .avatar .nome { justify-items: center; }
+    .avatar .nome b { font-size: 104px; }
+    .avatar .nome small { color: #b8b9c4; font-size: 26px; }
+    /* Ícone de app / favicon grande: o emblema redondo. */
+    .icone { width: 1024px; height: 1024px; display: grid; place-items: center; background: transparent; }
+    .icone svg { width: 1024px; height: 1024px; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <!-- marca:inicio (gerado por ferramentas/sincronizar-marca.js a partir de assets/marca/moto-*.svg; não edite aqui) -->
+  <symbol id="moto" viewBox="0 0 400 220"><defs><g id="me-roda"><circle r="46" fill="#191A23" stroke="#fff" stroke-width="3" /><circle r="40" fill="none" stroke="#2c2d38" stroke-width="4" /><circle r="33" fill="#191A23" stroke="#B9FF66" stroke-width="3.5" /><g stroke="#B9FF66" stroke-width="3.2" stroke-linecap="round"><path d="M9-2.5 31-5M9 2.5 31 5" /><path d="M9-2.5 31-5M9 2.5 31 5" transform="rotate(72)" /><path d="M9-2.5 31-5M9 2.5 31 5" transform="rotate(144)" /><path d="M9-2.5 31-5M9 2.5 31 5" transform="rotate(216)" /><path d="M9-2.5 31-5M9 2.5 31 5" transform="rotate(288)" /></g><circle r="9" fill="#fff" /><circle r="3.5" fill="#191A23" /></g></defs><ellipse cx="205" cy="201" rx="172" ry="7" fill="#B9FF66" opacity=".2" /><g stroke="#B9FF66" stroke-width="6" stroke-linecap="round"><path d="M14 96h34M4 116h30M18 136h22" /></g><use href="#me-roda" x="92" y="152" /><use href="#me-roda" x="318" y="152" /><circle cx="92" cy="152" r="15" fill="none" stroke="#c9cad3" stroke-width="4" stroke-dasharray="3 2" /><path d="M92 137 180 132M92 167 180 146" stroke="#5a5b68" stroke-width="2.5" /><circle cx="318" cy="152" r="23" fill="none" stroke="#c9cad3" stroke-width="7" stroke-dasharray="4 3" /><path d="M268 64 318 152" stroke="#191A23" stroke-width="13" stroke-linecap="round" /><path d="M268 64 318 152" stroke="#e9e9ee" stroke-width="8" stroke-linecap="round" /><path d="M299 118 318 152" stroke="#191A23" stroke-width="15" stroke-linecap="round" /><path d="M299 118 318 152" stroke="#B9FF66" stroke-width="10" stroke-linecap="round" /><rect x="292" y="128" width="12" height="20" rx="4" fill="#B9FF66" stroke="#191A23" stroke-width="2" transform="rotate(-30 298 138)" /><path d="M182 132 92 146v14l94-12Z" fill="#2a2b36" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><path d="M178 136 98 148" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round" /><path d="M156 104 172 134" stroke="#191A23" stroke-width="10" stroke-linecap="round" /><path d="M156 104 172 134" stroke="#B9FF66" stroke-width="6" stroke-dasharray="3 2.5" /><path d="M150 108 226 104l12 42-34 18-42-6-14-26Z" fill="#2a2b36" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><g stroke="#4a4b58" stroke-width="3" stroke-linecap="round"><path d="M166 116h44M164 126h50M168 136h48" /></g><circle cx="196" cy="148" r="11" fill="#3a3b48" stroke="#c9cad3" stroke-width="2.5" /><path d="M226 150q-12 22-46 18l-30-8" fill="none" stroke="#191A23" stroke-width="11" stroke-linecap="round" /><path d="M226 150q-12 22-46 18l-30-8" fill="none" stroke="#c9cad3" stroke-width="6" stroke-linecap="round" /><path d="M160 150 118 135q-8 2-6 10l40 19Z" fill="#c9cad3" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><ellipse cx="114" cy="140" rx="3" ry="5.5" fill="#191A23" transform="rotate(20 114 140)" /><path d="M36 72 62 76l56 10 28-14 50-8 40-6 22-22 12 2 30 26 14 16-8 10-10 8-20 24-30 24-38 4-12-18-16-14-30-10-38-8-42-12Z" fill="#fff" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><path d="M78 80 118 87l24-12 6 7-28 14-38-6Z" fill="#191A23" /><path d="M156 75 196 69" stroke="#d6d7df" stroke-width="3.5" stroke-linecap="round" /><path d="M236 58 258 36l12 2-8 8-16 14Z" fill="#3a3b48" stroke="#191A23" stroke-width="2" stroke-linejoin="round" /><path d="M196 80 270 72l22 20-22 24-26 22-22-10Z" fill="#B9FF66" stroke="#191A23" stroke-width="2" stroke-linejoin="round" /><g stroke="#191A23" stroke-width="3" stroke-linecap="round"><path d="M206 96 228 93M210 106 234 103" /></g><text transform="translate(258 110) skewX(-12)" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="25" fill="#191A23">46</text><path d="M292 72 310 80l-6 6-16-6Z" fill="#191A23" /><path d="M293 76 306 81" stroke="#B9FF66" stroke-width="2.5" stroke-linecap="round" /><path d="M36 72 48 74l-4 6Z" fill="#B9FF66" stroke="#191A23" stroke-width="1.5" stroke-linejoin="round" /><path d="M262 62 278 58" stroke="#191A23" stroke-width="5" stroke-linecap="round" /><path d="M286 108q30-20 62 2l-4 6q-28-20-54-2Z" fill="#fff" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /></symbol>
+  <symbol id="moto-street" viewBox="0 0 400 220"><defs><g id="ms-roda"><circle r="44" fill="#191A23" stroke="#fff" stroke-width="3" /><circle r="38" fill="none" stroke="#2c2d38" stroke-width="4" /><circle r="31" fill="#191A23" stroke="#B9FF66" stroke-width="3.5" /><g stroke="#B9FF66" stroke-width="3.6" stroke-linecap="round"><path d="M9 0h21" /><path d="M9 0h21" transform="rotate(60)" /><path d="M9 0h21" transform="rotate(120)" /><path d="M9 0h21" transform="rotate(180)" /><path d="M9 0h21" transform="rotate(240)" /><path d="M9 0h21" transform="rotate(300)" /></g><circle r="9" fill="#fff" /><circle r="3.5" fill="#191A23" /></g></defs><ellipse cx="202" cy="199" rx="166" ry="7" fill="#B9FF66" opacity=".2" /><g stroke="#B9FF66" stroke-width="6" stroke-linecap="round"><path d="M16 98h36M6 118h32M20 138h24" /></g><use href="#ms-roda" x="98" y="152" /><use href="#ms-roda" x="302" y="152" /><circle cx="98" cy="152" r="14" fill="none" stroke="#c9cad3" stroke-width="4" stroke-dasharray="3 2" /><path d="M98 138 182 128M98 166 182 142" stroke="#5a5b68" stroke-width="2.5" /><circle cx="302" cy="152" r="21" fill="none" stroke="#c9cad3" stroke-width="6" stroke-dasharray="4 3" /><path d="M264 58 232 98l-48 28M264 58l-86 26" fill="none" stroke="#191A23" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M264 58 232 98l-48 28M264 58l-86 26" fill="none" stroke="#c9cad3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M276 56 302 152" stroke="#191A23" stroke-width="13" stroke-linecap="round" /><path d="M276 56 302 152" stroke="#e9e9ee" stroke-width="8" stroke-linecap="round" /><path d="M290 110 302 152" stroke="#191A23" stroke-width="14" stroke-linecap="round" /><path d="M290 110 302 152" stroke="#B9FF66" stroke-width="9" stroke-linecap="round" /><rect x="279" y="130" width="11" height="18" rx="4" fill="#B9FF66" stroke="#191A23" stroke-width="2" transform="rotate(-20 284 139)" /><path d="M184 126 98 146v14l90-16Z" fill="#2a2b36" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><path d="M154 96 170 128" stroke="#191A23" stroke-width="10" stroke-linecap="round" /><path d="M154 96 170 128" stroke="#B9FF66" stroke-width="6" stroke-dasharray="3 2.5" /><path d="M168 96 240 92l12 46-38 20-42-8-10-30Z" fill="#2a2b36" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><path d="M196 92 232 88l8 24-36 4Z" fill="#3a3b48" stroke="#191A23" stroke-width="2" stroke-linejoin="round" /><g stroke="#5a5b68" stroke-width="2.5" stroke-linecap="round"><path d="M200 97h33M201 103h35M202 109h35" /></g><circle cx="206" cy="138" r="13" fill="#3a3b48" stroke="#c9cad3" stroke-width="2.5" /><path d="M238 106q20 44-18 60l-48-2" fill="none" stroke="#191A23" stroke-width="11" stroke-linecap="round" /><path d="M238 106q20 44-18 60l-48-2" fill="none" stroke="#c9cad3" stroke-width="6" stroke-linecap="round" /><path d="M176 156 128 140q-8 2-6 10l46 20Z" fill="#c9cad3" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><ellipse cx="124" cy="145" rx="3" ry="5.5" fill="#191A23" transform="rotate(20 124 145)" /><path d="M60 72 100 78l4 18H88L70 84Z" fill="#fff" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><path d="M60 72 70 74l-4 6Z" fill="#B9FF66" stroke="#191A23" stroke-width="1.5" /><path d="M84 92 76 114" stroke="#191A23" stroke-width="4" stroke-linecap="round" /><rect x="64" y="110" width="20" height="13" rx="2" fill="#fff" stroke="#191A23" stroke-width="2" transform="rotate(-10 74 116)" /><path d="M96 80 178 78l4 14-80 4Z" fill="#191A23" stroke="#191A23" stroke-width="2" stroke-linejoin="round" /><path d="M118 96 176 94l-6 22h-38Z" fill="#fff" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><text transform="translate(151 112) skewX(-12)" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="15" fill="#191A23">46</text><path d="M176 76q20-22 64-20l22 14-10 20q-38 8-70 4Z" fill="#fff" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /><path d="M190 72q16-10 46-10l8 8q-30 0-48 10Z" fill="#B9FF66" stroke="#191A23" stroke-width="1.8" stroke-linejoin="round" /><path d="M262 46 256 30" stroke="#191A23" stroke-width="3" stroke-linecap="round" /><ellipse cx="255" cy="27" rx="8" ry="4.5" fill="#191A23" /><path d="M254 50 284 44M270 46 270 58" stroke="#191A23" stroke-width="5" stroke-linecap="round" /><path d="M279 45 289 43" stroke="#B9FF66" stroke-width="6" stroke-linecap="round" /><circle cx="292" cy="74" r="14" fill="#191A23" stroke="#fff" stroke-width="3" /><circle cx="292" cy="74" r="8" fill="#B9FF66" /><circle cx="295" cy="71" r="2.5" fill="#fff" /><path d="M280 110q22-18 48-6l-4 6q-22-10-40 6Z" fill="#fff" stroke="#191A23" stroke-width="2.5" stroke-linejoin="round" /></symbol>
+  <symbol id="emblema" viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="#191A23" stroke="#B9FF66" stroke-width="6" /><use href="#moto" x="9" y="33" width="102" height="56.1" /></symbol>
+  <!-- marca:fim -->
+  </svg>
+
+  <div class="peca lockup escuro" data-exportar="logo-horizontal-fundo-escuro">
+    <svg viewBox="0 0 400 220"><use href="#moto" /></svg>
+    <span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span>
+  </div>
+
+  <div class="peca lockup claro" data-exportar="logo-horizontal-fundo-claro">
+    <svg viewBox="0 0 400 220"><use href="#moto" /></svg>
+    <span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span>
+  </div>
+
+  <div class="peca lockup transparente" data-exportar="logo-horizontal-transparente" data-transparente>
+    <svg viewBox="0 0 400 220"><use href="#moto" /></svg>
+    <span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span>
+  </div>
+
+  <div class="peca lockup vertical escuro" data-exportar="logo-vertical-fundo-escuro">
+    <svg viewBox="0 0 400 220"><use href="#moto" /></svg>
+    <span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span>
+  </div>
+
+  <div class="peca avatar" data-exportar="avatar-instagram">
+    <svg viewBox="0 0 400 220"><use href="#moto" /></svg>
+    <span class="nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></span>
+  </div>
+  <div class="peca icone" data-exportar="emblema-1024" data-transparente>
+    <svg viewBox="0 0 120 120"><use href="#emblema" /></svg>
+  </div>
+</body>
+</html>

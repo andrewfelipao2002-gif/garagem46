@@ -1,0 +1,32 @@
+/* Painel · gráficos simples (Início e Relatórios): colunas, barras horizontais e anel de origem. */
+.barras { display: flex; align-items: flex-end; gap: 8px; height: 210px; padding-top: 8px; }
+.barras-baixas { height: 170px; }
+.barra-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; min-width: 0; }
+.barra {
+  width: 100%; max-width: 52px; height: calc(var(--h) * .7); min-height: 3px;
+  background: var(--lima); border: 1px solid var(--grafite); border-bottom: 0; border-radius: 8px 8px 0 0;
+}
+.barra-valor { font-size: 11.5px; font-weight: 600; color: var(--texto-2); white-space: nowrap; }
+.barra-rotulo { padding-top: 6px; width: 100%; border-top: 1px solid var(--grafite); font-size: 12px; text-align: center; color: var(--texto-2); line-height: 1.2; }
+
+.hbarras { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.hbarras li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14.5px; }
+.hb-nome { min-width: 0; }
+.hb-valor { font-weight: 700; white-space: nowrap; }
+.hb-trilho { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--cinza); overflow: hidden; }
+.hb-trilho span { display: block; height: 100%; background: var(--grafite); border-radius: 6px; }
+.hbarras li:first-child .hb-trilho span { background: var(--lima-escuro); }
+
+.origem { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.origem-anel {
+  position: relative; display: grid; place-content: center; width: 132px; height: 132px; border-radius: 50%; text-align: center;
+  background: conic-gradient(var(--lima-escuro) calc(var(--p) * 1%), var(--grafite) 0);
+}
+.origem-anel::before { content: ''; position: absolute; inset: 18px; border-radius: 50%; background: var(--branco); }
+.origem-anel b, .origem-anel small { position: relative; }
+.origem-anel b { font-size: 26px; line-height: 1; }
+.origem-anel small { font-size: 12px; color: var(--texto-2); }
+.origem ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.leg { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.leg-lima { background: var(--lima-escuro); }
+.leg-escura { background: var(--grafite); }

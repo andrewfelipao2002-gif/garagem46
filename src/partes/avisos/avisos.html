@@ -1,0 +1,12 @@
+<!-- Aviso flutuante e diálogo de confirmação, usados pelo site e pelo painel (src/compartilhado/ui.js). -->
+<p class="aviso-flutuante" role="status" aria-live="polite" data-toast hidden></p>
+<dialog class="dialogo" data-dialogo>
+  <form method="dialog">
+    <h2 data-dialogo-titulo></h2>
+    <p data-dialogo-texto></p>
+    <div class="dialogo-botoes">
+      <button class="botao botao-linha" value="nao">Cancelar</button>
+      <button class="botao botao-escuro" value="sim" data-dialogo-sim>Confirmar</button>
+    </div>
+  </form>
+</dialog>

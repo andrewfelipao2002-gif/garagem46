@@ -1,0 +1,10 @@
+/* Botão flutuante de agendamento (celular e tablet). Some no topo da página, no agendamento, no rodapé e no painel. */
+.flutuante {
+  position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px;
+  border: 1px solid var(--grafite); border-radius: 16px; background: var(--lima); box-shadow: var(--sombra);
+  font-weight: 700; font-size: 18px; text-decoration: none;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.flutuante.escondido { transform: translateY(140%); opacity: 0; pointer-events: none; }
+@media (min-width: 1024px) { .flutuante { display: none; } }

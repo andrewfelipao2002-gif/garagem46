@@ -1,0 +1,14 @@
+/* Bloco de chamada cinza (o "Let's make things happen" do Positivus). */
+.cta {
+  position: relative; overflow: hidden; margin-top: 64px;
+  display: grid; gap: 20px; padding: 36px 26px;
+  border-radius: var(--r-card); background: var(--cinza);
+}
+.cta h2 { font-size: 28px; font-weight: 600; line-height: 1.15; }
+.cta p { margin: 14px 0 22px; color: var(--texto-2); max-width: 30em; }
+.cta-arte { display: none; }
+@media (min-width: 768px) {
+  .cta { grid-template-columns: 1fr 320px; align-items: center; padding: 56px 60px; }
+  .cta-arte { display: block; width: 320px; height: 176px; transform: rotate(-6deg); filter: drop-shadow(0 8px 0 rgba(25, 26, 35, .2)); }
+}
+@media (min-width: 1024px) { .cta { margin-top: 100px; } .cta h2 { font-size: 32px; } }

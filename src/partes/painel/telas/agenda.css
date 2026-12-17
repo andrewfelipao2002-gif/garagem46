@@ -1,0 +1,51 @@
+/* Painel · Agenda: dias em carrossel e a grade hora a hora. */
+.dias { display: flex; gap: 8px; margin: 16px -16px 0; padding: 2px 16px 8px; overflow-x: auto; scrollbar-width: thin; }
+.dia {
+  flex: none; display: grid; justify-items: center; width: 58px; min-height: 66px; padding: 6px 0;
+  border: 1px solid var(--grafite); border-radius: 14px; background: var(--branco); cursor: pointer;
+}
+.dia small { font-size: 12px; text-transform: uppercase; font-weight: 600; color: var(--texto-2); }
+.dia b { font-size: 22px; }
+.dia[aria-pressed='true'] { background: var(--lima); box-shadow: 0 4px 0 var(--grafite); }
+.dia[aria-pressed='true'] small { color: var(--grafite); }
+
+.ocupacao { height: 8px; margin-bottom: 14px; border-radius: 8px; background: var(--cinza-2); overflow: hidden; }
+.ocupacao span { display: block; height: 100%; background: var(--grafite); border-radius: 8px; }
+
+.slots { display: grid; border: 1px solid var(--grafite); border-radius: 20px; background: var(--branco); overflow: hidden; }
+.slot { display: grid; grid-template-columns: 60px 1fr; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--cinza-2); align-items: start; }
+.slot:first-child { border-top: 0; }
+.slot-hora { padding-top: 10px; font-weight: 700; font-size: 15px; }
+.slot-livre {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 4px 4px 4px 12px;
+  border: 1px dashed var(--cinza-2); border-radius: 12px; color: var(--texto-2);
+}
+.slot-bloq { background: repeating-linear-gradient(-45deg, var(--cinza), var(--cinza) 8px, var(--branco) 8px, var(--branco) 16px); color: var(--grafite); font-weight: 600; }
+.slot-bloq span { display: inline-flex; align-items: center; gap: 6px; }
+.slot-cont { padding: 12px 0; font-size: 14px; color: var(--texto-2); }
+.slot-almoco { background: var(--cinza); color: var(--texto-2); }
+.slot-almoco p { padding-top: 10px; }
+@media (min-width: 1024px) {
+  .dias { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; }
+  .slot { grid-template-columns: 80px 1fr; padding: 10px 18px; }
+}
+
+/* Horário livre: + Agendar (US-31) e Bloquear */
+.slot-botoes { display: flex; gap: 6px; }
+.novo-ag { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--grafite); border-radius: 16px; background: var(--cinza); }
+.novo-titulo { font-weight: 700; font-size: 17px; }
+.novo-ag fieldset { display: grid; gap: 6px; }
+.novo-ag legend, .novo-campo { font-size: 14px; font-weight: 600; }
+.novo-campo { display: grid; gap: 4px; }
+.novo-campo input { min-height: 46px; padding: 8px 12px; font-size: 16px; border: 1px solid var(--grafite); border-radius: 12px; background: var(--branco); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.pill-op { position: relative; }
+.pill-op input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pill-op span {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--grafite);
+  border-radius: 999px; background: var(--branco); font-size: 14px; font-weight: 600;
+}
+.pill-op input:checked + span { background: var(--lima); box-shadow: 0 3px 0 var(--grafite); }
+.pill-op input:focus-visible + span { outline: 3px solid var(--grafite); outline-offset: 2px; }
+.novo-total { font-size: 15px; color: var(--texto-2); }
+.novo-total b { color: var(--grafite); font-size: 18px; }

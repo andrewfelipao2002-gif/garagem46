@@ -1,0 +1,16 @@
+/* Aviso flutuante (toast) e diálogo de confirmação. */
+/* No celular fica no alto (embaixo ficam o pé do agendamento e a barra de abas do painel). */
+.aviso-flutuante {
+  position: fixed; left: 50%; top: calc(var(--topo-h) + 10px); z-index: 90;
+  transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px);
+  padding: 14px 20px; border-radius: 14px; background: var(--grafite); color: var(--branco); font-weight: 600;
+  box-shadow: 0 5px 0 var(--lima);
+}
+.aviso-flutuante[hidden] { display: none; }
+@media (min-width: 1024px) { .aviso-flutuante { top: auto; bottom: 32px; } }
+
+.dialogo { max-width: min(440px, calc(100% - 32px)); padding: 28px; border: 1px solid var(--grafite); border-radius: 24px; box-shadow: var(--sombra); }
+.dialogo::backdrop { background: rgba(25, 26, 35, .55); }
+.dialogo h2 { font-size: 22px; margin-bottom: 10px; }
+.dialogo p { color: var(--texto-2); }
+.dialogo-botoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; flex-wrap: wrap; }

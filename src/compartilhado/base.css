@@ -1,0 +1,126 @@
+/* Base compartilhada: tokens (Positivus + Garagem 46), reset, layout, botões, marca e campos de formulário.
+ * O CSS específico de cada parte fica em src/partes/<parte>/. */
+:root {
+  --lima: #b9ff66;
+  --lima-escuro: #9be043;
+  --grafite: #191a23;
+  --grafite-2: #292a32;
+  --linha-escura: #3a3b48;
+  --cinza: #f3f3f3;
+  --cinza-2: #e4e4e7;
+  --texto-2: #4b4c57;
+  --texto-claro-2: #b8b9c4;
+  --branco: #fff;
+  --erro: #c62828;
+  --r-card: 32px;
+  --r-botao: 14px;
+  --sombra: 0 5px 0 var(--grafite);
+  --fonte: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --topo-h: 68px;
+}
+@media (min-width: 1024px) {
+  :root { --r-card: 45px; --topo-h: 88px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topo-h) + 12px); -webkit-text-size-adjust: 100%; }
+/* Celular: o pé do agendamento e a barra de abas do painel ficam presos embaixo; o que recebe foco não pode ficar atrás deles. */
+@media (max-width: 1023px) { html { scroll-padding-bottom: 170px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+body {
+  margin: 0;
+  font: 400 16px/1.5 var(--fonte);
+  color: var(--grafite);
+  background: var(--branco);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+:focus-visible { outline: 3px solid var(--grafite); outline-offset: 3px; border-radius: 6px; }
+.i { width: 1.25em; height: 1.25em; flex: none; display: inline-block; vertical-align: -0.25em; }
+.visualmente-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Layout ---------- */
+.contem { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .contem { padding-inline: 40px; } }
+
+.pular {
+  position: absolute; left: 12px; top: 12px; z-index: 100;
+  padding: 12px 18px; background: var(--lima); border-radius: 12px; font-weight: 700;
+  transform: translateY(-200%);
+}
+.pular:focus { transform: none; }
+
+/* Cabeçalho de seção no padrão Positivus: tag lima + texto de apoio ao lado. */
+.secao { padding-top: 64px; }
+.secao-cab { display: grid; gap: 14px; margin-bottom: 32px; }
+.secao-cab h2 { font-size: clamp(32px, 8vw, 40px); font-weight: 600; line-height: 1.1; }
+.secao-cab p { font-size: 17px; color: var(--texto-2); max-width: 36em; }
+@media (min-width: 1024px) {
+  .secao { padding-top: 100px; }
+  .secao-cab { grid-template-columns: auto 1fr; align-items: center; gap: 40px; margin-bottom: 48px; }
+}
+.tag {
+  display: inline; padding: 0 8px; border-radius: 8px;
+  background: var(--lima); color: var(--grafite);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 24px;
+  border: 1px solid var(--grafite); border-radius: var(--r-botao);
+  font-weight: 600; font-size: 17px; line-height: 1.2; text-decoration: none; text-align: center;
+  cursor: pointer; transition: transform .15s ease, background-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.botao:active { transform: translateY(2px); }
+.botao-escuro { background: var(--grafite); color: var(--branco); }
+.botao-escuro:hover { background: #2c2d3a; }
+.botao-linha { background: transparent; color: var(--grafite); }
+.botao-linha:hover { background: var(--cinza); }
+.botao-lima { background: var(--lima); color: var(--grafite); }
+.botao-lima:hover { background: var(--lima-escuro); }
+.botao-perigo { color: var(--erro); border-color: currentColor; }
+.botao .i { flex: none; }
+.botao-grande { min-height: 56px; padding: 16px 30px; font-size: 18px; }
+.botao[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Marca (moto esportiva + GARAGEM [46] + motorcycle wash) ---------- */
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.marca-moto { width: 74px; height: 41px; flex: none; }
+.marca-texto { display: grid; line-height: 1; }
+.marca-texto b { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.marca-texto b i {
+  font-style: normal; display: inline-block; margin-left: 2px; padding: 2px 6px 1px;
+  background: var(--lima); color: var(--grafite); border-radius: 6px;
+}
+.marca-texto small { margin-top: 5px; font-size: 10.5px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--texto-2); }
+.marca-clara .marca-texto b { color: var(--branco); }
+.marca-clara .marca-texto small { color: var(--texto-claro-2); }
+@media (min-width: 1024px) {
+  .marca-moto { width: 92px; height: 51px; }
+  .marca-texto b { font-size: 24px; }
+}
+
+/* ---------- Campos (agendamento e login do painel) ---------- */
+.campo { display: grid; gap: 6px; }
+.campo label, .campo legend, .rotulo { font-weight: 600; }
+.campo small { color: var(--texto-2); }
+.campo input:not([type='checkbox']):not([type='radio']), .campo select {
+  width: 100%; min-height: 54px; padding: 12px 16px; font-size: 17px;
+  border: 1px solid var(--grafite); border-radius: 14px; background: var(--branco);
+}
+.campo input:focus { outline: 3px solid var(--lima-escuro); outline-offset: 0; }
+.campo-erro { color: var(--erro); font-size: 14px; font-weight: 600; }
+.campo-erro:empty { display: none; }
+.campo[data-erro] input { border-color: var(--erro); border-width: 2px; }
+.marcar { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 15px; }
+.marcar input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--grafite); }

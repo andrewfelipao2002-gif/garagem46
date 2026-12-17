@@ -1,0 +1,171 @@
+/* Agendamento: assistente em 5 etapas, pensado primeiro para o celular.
+ * Celular: uma etapa por vez, opções grandes (≥ 52 px), datas em carrossel e pé fixo com total + Continuar.
+ * Computador: o mesmo assistente com o resumo escuro fixo ao lado. */
+.agenda-bloco { display: grid; gap: 24px; align-items: start; }
+.assistente { position: relative; border-radius: var(--r-card); background: var(--cinza); padding: 22px 18px 0; }
+
+/* Barra de etapas */
+.etapas { display: flex; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+.etapas li { flex: 1; }
+.etapas button {
+  width: 100%; display: grid; gap: 6px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
+  font-size: 12px; font-weight: 600; color: var(--texto-2);
+}
+.etapas button:disabled { cursor: default; }
+.etapas .etapa-barra { display: block; width: 100%; height: 6px; border-radius: 6px; background: var(--cinza-2); }
+.etapas [data-estado='feita'] .etapa-barra { background: var(--grafite); }
+.etapas [data-estado='atual'] .etapa-barra { background: var(--lima-escuro); }
+.etapas [data-estado='atual'] { color: var(--grafite); }
+.etapas .nome { display: none; }
+@media (min-width: 560px) { .etapas .nome { display: block; } }
+
+.etapa { display: grid; gap: 18px; padding-bottom: 24px; }
+.etapa:focus { outline: none; }
+.etapa-titulo { font-size: 24px; font-weight: 600; line-height: 1.15; }
+.etapa-sub { margin-top: 6px; color: var(--texto-2); }
+.assistente-aviso {
+  display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; padding: 12px 14px;
+  border-radius: 14px; background: #fff6d6; border: 1px solid #e8cf73; font-weight: 500;
+}
+.assistente-aviso[hidden] { display: none; }
+
+/* Opções em cartão (radio / checkbox) */
+.opcoes { display: grid; gap: 10px; }
+.opcoes-2 { grid-template-columns: 1fr 1fr; }
+.opcao { position: relative; display: block; cursor: pointer; }
+.opcao input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opcao-corpo {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px;
+  min-height: 64px; padding: 14px 16px; border: 1px solid var(--grafite); border-radius: 18px; background: var(--branco);
+  transition: background-color .15s, box-shadow .15s, transform .15s;
+}
+.opcao-corpo b { font-size: 17px; line-height: 1.2; }
+.opcao-corpo small { grid-column: 1; color: var(--texto-2); font-size: 14px; }
+.opcao-preco { grid-row: 1 / span 2; grid-column: 2; font-weight: 700; font-size: 17px; text-align: right; }
+.opcao-preco small { display: block; font-weight: 500; font-size: 11.5px; color: var(--texto-2); }
+.opcao input:checked + .opcao-corpo { background: var(--lima); box-shadow: 0 4px 0 var(--grafite); transform: translateY(-2px); }
+.opcao input:focus-visible + .opcao-corpo { outline: 3px solid var(--grafite); outline-offset: 2px; }
+.opcao input:disabled + .opcao-corpo { opacity: .45; background: var(--cinza); }
+.opcao input:disabled { cursor: not-allowed; }
+.opcao-selo { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--grafite); color: var(--lima); font-size: 11.5px; font-weight: 700; vertical-align: 2px; }
+.opcao-cc .opcao-corpo { grid-template-columns: 1fr; text-align: center; min-height: 84px; justify-items: center; }
+
+/* Cada opção mostra um "botão" de ação (Escolher / + Adicionar) que vira "Escolhido" / "Adicionado".
+ * É decorativo (aria-hidden): quem é lido e clicado é o próprio input, que cobre o cartão inteiro. */
+.opcao-acao {
+  grid-column: 2; grid-row: 3; justify-self: end; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 34px; margin-top: 6px; padding: 6px 14px; border: 1px solid var(--grafite); border-radius: 999px;
+  background: var(--grafite); color: var(--branco); font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.opcao-acao::before { content: 'Escolher'; }
+.opcao-corpo:has(> .opcao-preco) > small { grid-row: 2 / span 2; align-self: start; }
+.opcao-add .opcao-acao::before { content: '+ Adicionar'; }
+.opcao input:checked + .opcao-corpo .opcao-acao { background: var(--branco); color: var(--grafite); }
+.opcao input:checked + .opcao-corpo .opcao-acao::before { content: '✓ Escolhido'; }
+.opcao-add input:checked + .opcao-corpo .opcao-acao::before { content: '✓ Adicionado'; }
+.opcao input:disabled + .opcao-corpo .opcao-acao { background: transparent; color: var(--texto-2); border-style: dashed; }
+.opcao input:disabled + .opcao-corpo .opcao-acao::before { content: 'Indisponível'; }
+.opcao-incluso input:disabled + .opcao-corpo { opacity: 1; background: var(--branco); border-style: dashed; box-shadow: none; transform: none; }
+.opcao-incluso input:disabled + .opcao-corpo .opcao-acao::before { content: '✓ Incluso'; }
+.opcao:not(.opcao-cc):hover input:not(:disabled):not(:checked) + .opcao-corpo { box-shadow: 0 3px 0 var(--grafite); }
+.opcao-cc .opcao-acao { grid-column: 1; grid-row: auto; justify-self: center; margin-top: 8px; }
+.opcao-cc .opcao-corpo b { font-size: 22px; }
+
+/* Datas (carrossel no celular) e horários */
+.datas { display: flex; gap: 10px; margin: 0 -18px; padding: 4px 18px 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.data { flex: none; scroll-snap-align: start; }
+.data .opcao-corpo { grid-template-columns: 1fr; justify-items: center; gap: 0; width: 72px; min-height: 84px; padding: 10px 6px; text-align: center; }
+.data .opcao-corpo small { font-size: 13px; text-transform: uppercase; font-weight: 600; letter-spacing: .04em; }
+.data .opcao-corpo b { font-size: 26px; }
+.data .livres { font-size: 11px; color: var(--texto-2); font-weight: 500; }
+.horarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.horario .opcao-corpo { grid-template-columns: 1fr; justify-items: center; min-height: 56px; padding: 8px; }
+.horario .opcao-corpo b { font-size: 18px; }
+.horario input:disabled + .opcao-corpo b { text-decoration: line-through; }
+.horario-fim { font-size: 12px !important; }
+.turno-rotulo { margin: 6px 0 2px; font-size: 14px; font-weight: 600; color: var(--texto-2); grid-column: 1 / -1; }
+.vazio { padding: 18px; border: 1px dashed var(--grafite); border-radius: 16px; background: var(--branco); }
+.aviso-info { padding: 12px 14px; border-radius: 14px; background: var(--branco); border: 1px dashed var(--grafite); font-size: 15px; }
+@media (min-width: 560px) { .horarios { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .datas { margin: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; } }
+
+/* Pé do assistente: gruda na base da tela no celular */
+.assistente-pe {
+  position: sticky; bottom: 0; z-index: 5; margin: 0 -18px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--branco); border-top: 1px solid var(--grafite); border-radius: 20px 20px 0 0;
+  box-shadow: 0 -6px 18px rgba(25, 26, 35, .08);
+}
+.assistente-pe[hidden] { display: none; }
+.pe-resumo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; margin-bottom: 10px; }
+.pe-resumo:empty { display: none; }
+.pe-resumo b { font-size: 18px; white-space: nowrap; }
+.pe-resumo span { color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pe-botoes { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+.pe-botoes [data-voltar][hidden] { display: none; }
+.pe-botoes:has([data-voltar][hidden]) { grid-template-columns: 1fr; }
+
+/* Resumo lateral (só no computador) */
+.resumo { display: none; }
+.resumo h3 { font-size: 22px; font-weight: 600; margin-bottom: 18px; }
+.resumo dl { display: grid; gap: 14px; margin: 0; }
+.resumo dt { font-size: 13px; color: var(--texto-claro-2); }
+.resumo dd { margin: 2px 0 0; font-weight: 600; }
+.resumo .total { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha-escura); }
+.resumo .total b { display: block; font-size: 34px; color: var(--lima); line-height: 1.1; }
+.resumo .nota { margin-top: 8px; font-size: 13px; color: var(--texto-claro-2); }
+
+@media (min-width: 1024px) {
+  .agenda-bloco { grid-template-columns: 1fr 360px; gap: 32px; }
+  .assistente { padding: 40px 44px 0; }
+  .assistente-pe {
+    position: static; margin: 0 -44px; padding: 20px 44px 32px; border-radius: 0 0 var(--r-card) var(--r-card);
+    background: transparent; border-top-color: #d6d6da; box-shadow: none;
+  }
+  .pe-resumo { display: none; }
+  .pe-botoes { display: flex; justify-content: flex-end; }
+  .etapa-titulo { font-size: 30px; }
+  .resumo {
+    display: block; position: sticky; top: calc(var(--topo-h) + 20px); padding: 30px;
+    border: 1px solid var(--grafite); border-radius: var(--r-card); box-shadow: var(--sombra); background: var(--grafite); color: var(--branco);
+  }
+}
+
+/* Concluído */
+.feito { display: grid; gap: 18px; padding-bottom: 28px; }
+.feito-codigo { display: grid; gap: 4px; padding: 20px; border: 1px solid var(--grafite); border-radius: 22px; box-shadow: var(--sombra); background: var(--lima); }
+.feito-codigo b { font-size: 34px; letter-spacing: .04em; }
+.feito dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; }
+.feito dt { color: var(--texto-2); }
+.feito dd { margin: 0; font-weight: 600; }
+.feito .botao { width: 100%; }
+.feito-botoes { display: grid; gap: 10px; }
+@media (min-width: 560px) { .feito-botoes { grid-template-columns: 1fr 1fr; } }
+
+/* Meus agendamentos */
+.meus { margin-top: 32px; padding: 24px; border: 1px solid var(--grafite); border-radius: 24px; }
+.meus[hidden] { display: none; }
+.meus h3 { font-size: 20px; margin-bottom: 12px; }
+.meus ul { margin: 0; padding: 0; list-style: none; display: grid; }
+.meus li { display: grid; gap: 12px; padding: 16px 0; border-top: 1px solid var(--cinza-2); }
+.meus li:first-child { border-top: 0; }
+.meus-info { display: grid; gap: 2px; }
+.meus-info p:last-of-type { color: var(--texto-2); }
+.meus-status { justify-self: start; margin-top: 6px; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--cinza); }
+.meus-status[data-status='confirmado'] { background: var(--lima); }
+.meus-status[data-status='pendente'] { background: #fff1c2; }
+.meus-status[data-status='cancelado'], .meus-status[data-status='faltou'] { background: #ffe1df; color: var(--erro); }
+.meus-passado .meus-info { opacity: .7; }
+.meus-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.meus-botoes .botao { min-height: 46px; padding: 10px 12px; font-size: 15.5px; }
+.meus-nota { grid-column: 1 / -1; font-size: 14px; color: var(--texto-2); }
+@media (min-width: 768px) {
+  .meus li { grid-template-columns: 1fr auto; align-items: center; }
+  .meus-botoes { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* Celular: o assistente ocupa a tela toda, então o "Continuar" fica sempre na base, no lugar do polegar,
+ * mesmo nas etapas curtas (sem o rodapé do site aparecendo logo abaixo). */
+@media (max-width: 1023px) {
+  .assistente { display: flex; flex-direction: column; min-height: calc(100svh - var(--topo-h) - 12px); }
+  .etapa-palco { flex: 1; }
+}

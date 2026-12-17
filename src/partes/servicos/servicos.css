@@ -1,0 +1,41 @@
+/* Cards de serviço no padrão Positivus: borda escura, sombra sólida, cores alternadas (cinza, lima, grafite). */
+.servicos { display: grid; gap: 22px; }
+.servico {
+  display: grid; gap: 20px; align-content: start; padding: 28px 24px;
+  border: 1px solid var(--grafite); border-radius: var(--r-card); box-shadow: var(--sombra);
+  background: var(--cinza);
+}
+.servico.cor-lima { background: var(--lima); }
+.servico.cor-escura { background: var(--grafite); color: var(--branco); }
+.servico-topo { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.servico h3 { font-size: 26px; font-weight: 600; line-height: 1.2; }
+.servico h3 span {
+  display: inline; padding: 0 6px; border-radius: 7px; background: var(--branco); color: var(--grafite);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.servico.cor-escura h3 span, .servico.cor-cinza h3 span { background: var(--lima); }
+.servico-preco { text-align: right; flex: none; }
+.servico-preco small { display: block; font-size: 13px; opacity: .75; }
+.servico-preco b { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.servico-resumo { font-size: 16px; }
+.servico-cc { display: inline-block; margin-top: 10px; padding: 3px 10px; border: 1px solid currentColor; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+
+.servico details { border-top: 1px dashed currentColor; padding-top: 12px; }
+.servico summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.servico summary::-webkit-details-marker { display: none; }
+.servico summary::after { content: '+'; margin-left: auto; font-size: 24px; line-height: 1; }
+.servico details[open] summary::after { content: '–'; }
+.servico ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.servico li { display: flex; gap: 8px; font-size: 15px; }
+.servico li .i { color: var(--grafite); background: var(--lima); border-radius: 50%; padding: 2px; width: 20px; height: 20px; margin-top: 1px; }
+.servico.cor-lima li .i { background: var(--grafite); color: var(--lima); }
+
+/* Botão de agendar ocupando a largura do card: fácil de acertar com o polegar. */
+.servico-botao { width: 100%; box-shadow: 0 4px 0 var(--grafite); }
+.servico.cor-escura .servico-botao { border-color: var(--lima); box-shadow: none; }
+.servico-botao:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--grafite); }
+
+@media (min-width: 768px) {
+  .servicos { grid-template-columns: 1fr 1fr; gap: 32px 36px; }
+  .servico { padding: 40px; }
+}

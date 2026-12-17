@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Garagem 46 · palco do vídeo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Palco 1920 × 1080 do vídeo de demonstração (ferramentas/video/gravar-video.js).
+     * Legenda à esquerda; à direita o site num celular (cliente) e depois numa janela de navegador (equipe). */
+    :root { --lima: #b9ff66; --grafite: #191a23; --cinza: #b8b9c4; --ease: cubic-bezier(.2, .8, .2, 1); }
+    * { box-sizing: border-box; margin: 0; }
+    /* overflow: clip (e não hidden): o scrollIntoView de dentro dos iframes não consegue rolar o palco. */
+    html, body { width: 1920px; height: 1080px; overflow: clip; background: var(--grafite); font-family: 'Space Grotesk', sans-serif; color: #fff; }
+    .palco { position: relative; width: 1920px; height: 1080px; overflow: clip; }
+    .fundo {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(185, 255, 102, .16), transparent 38%),
+        radial-gradient(circle at 12% 92%, rgba(185, 255, 102, .08), transparent 30%),
+        radial-gradient(rgba(255, 255, 255, .055) 1.3px, transparent 1.4px) 0 0 / 28px 28px;
+    }
+
+    /* Marca pequena no canto */
+    .canto { position: absolute; left: 120px; top: 70px; display: flex; align-items: center; gap: 16px; opacity: 0; transition: opacity .5s; }
+    .com-canto .canto { opacity: 1; }
+    .canto svg { width: 96px; height: 53px; }
+    .canto b { font-size: 28px; letter-spacing: -0.02em; }
+    .canto b i { font-style: normal; margin-left: 6px; padding: 1px 8px 0; border-radius: 7px; background: var(--lima); color: var(--grafite); }
+
+    /* Legenda */
+    .legenda { position: absolute; left: 120px; top: 50%; width: 640px; transform: translateY(-50%); }
+    .legenda > * { transition: opacity .35s var(--ease), transform .45s var(--ease); }
+    .legenda.saindo > * { opacity: 0; transform: translateY(-14px); }
+    .legenda.entrando > * { opacity: 0; transform: translateY(22px); transition: none; }
+    .tag { display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px 6px; border-radius: 12px; background: var(--lima); color: var(--grafite); font-size: 22px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .tag:empty { display: none; }
+    .legenda h1 { margin-top: 26px; font-size: 76px; line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
+    .legenda h1 em { font-style: normal; color: var(--lima); }
+    .legenda p { margin-top: 24px; font-size: 30px; line-height: 1.35; color: var(--cinza); max-width: 580px; }
+    .legenda.pc { width: 560px; }
+    .legenda.pc h1 { font-size: 64px; }
+    .legenda.pc p { font-size: 27px; }
+
+    /* Progresso por etapas */
+    .etapas { position: absolute; left: 120px; bottom: 80px; display: flex; gap: 10px; opacity: 0; transition: opacity .4s; }
+    .com-etapas .etapas { opacity: 1; }
+    .etapas span { width: 54px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .16); transition: background-color .3s; }
+    .etapas span.ok { background: var(--lima); }
+
+    /* Celular */
+    .celular {
+      position: absolute; left: 1160px; top: 84px; width: 414px; height: 912px; padding: 12px; border-radius: 62px;
+      background: #0b0b10; box-shadow: 0 0 0 2px #3a3b48, 0 0 0 9px #111218, 0 40px 90px rgba(0, 0, 0, .55), 0 0 140px rgba(185, 255, 102, .12);
+      transform: translateY(1200px) rotate(4deg); transition: transform .9s var(--ease);
+    }
+    .mostra-celular .celular { transform: none; }
+    .sai-celular .celular { transform: translateX(1100px) rotate(8deg); transition-duration: .7s; }
+    .celular-tela { position: relative; width: 390px; height: 888px; overflow: clip; border-radius: 50px; background: #fff; }
+    .status { display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 6px 34px 0 40px; color: var(--grafite); font-size: 16px; font-weight: 700; background: #fff; }
+    .status i { display: inline-block; width: 26px; height: 12px; margin-left: 6px; border: 2px solid var(--grafite); border-radius: 4px; position: relative; }
+    .status i::after { content: ''; position: absolute; inset: 1px; right: 5px; background: var(--grafite); border-radius: 1px; }
+    .ilha { position: absolute; top: 10px; left: 50%; width: 118px; height: 32px; margin-left: -59px; border-radius: 20px; background: #0b0b10; z-index: 2; }
+    .celular iframe { display: block; width: 390px; height: 844px; border: 0; }
+
+    /* Janela de navegador */
+    .janela {
+      position: absolute; left: 770px; top: 170px; width: 1040px; border-radius: 18px; overflow: hidden; background: #fff;
+      box-shadow: 0 0 0 1px #3a3b48, 0 40px 90px rgba(0, 0, 0, .55), 0 0 160px rgba(185, 255, 102, .12);
+      transform: translateX(1300px); transition: transform .9s var(--ease); overflow: clip;
+    }
+    .mostra-janela .janela { transform: none; }
+    .janela-barra { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 18px; background: #24252f; }
+    .janela-barra i { width: 13px; height: 13px; border-radius: 50%; background: #4a4b58; }
+    .janela-barra i:nth-child(1) { background: #ff6159; } .janela-barra i:nth-child(2) { background: #ffbd2e; } .janela-barra i:nth-child(3) { background: #28c941; }
+    .janela-barra span { margin-left: 18px; flex: 1; max-width: 520px; padding: 6px 16px; border-radius: 9px; background: #191a23; color: var(--cinza); font-size: 15px; }
+    .janela-tela { width: 1040px; height: 650px; overflow: clip; }
+    .janela iframe { width: 1440px; height: 900px; border: 0; transform: scale(.72222); transform-origin: 0 0; }
+
+    /* Dedo (celular) e cursor (computador) */
+    .toque {
+      position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; z-index: 20;
+      background: rgba(185, 255, 102, .45); border: 3px solid rgba(25, 26, 35, .85); opacity: 0; pointer-events: none;
+      transition: left .42s var(--ease), top .42s var(--ease), opacity .2s, transform .15s;
+    }
+    .toque.visivel { opacity: 1; }
+    .toque.aperta { transform: scale(.72); }
+    .toque.onda::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid var(--lima); animation: onda .5s ease-out forwards; }
+    @keyframes onda { from { transform: scale(1); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+    .modo-pc .toque { width: 30px; height: 30px; margin: -3px 0 0 -5px; border: 0; border-radius: 0; background: none; }
+    .modo-pc .toque svg { width: 30px; height: 30px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); }
+    .toque svg { display: none; }
+    .modo-pc .toque svg { display: block; }
+    .modo-pc .toque.onda::after { inset: -10px -14px -16px -10px; }
+
+    /* Abertura e encerramento */
+    .cena { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 34px; z-index: 30; background: var(--grafite); opacity: 0; pointer-events: none; transition: opacity .6s; }
+    .cena.ativa { opacity: 1; }
+    .cena .fundo { z-index: -1; }
+    .cena-moto { width: 760px; height: 418px; transform: translateX(-1500px); transition: transform 1.1s var(--ease); }
+    .cena.ativa .cena-moto { transform: none; }
+    .cena-nome { display: grid; justify-items: center; line-height: 1; opacity: 0; transform: translateY(30px); transition: opacity .6s .55s, transform .7s .55s var(--ease); }
+    .cena.ativa .cena-nome { opacity: 1; transform: none; }
+    .cena-nome b { font-size: 112px; letter-spacing: -0.03em; display: flex; gap: 22px; align-items: center; }
+    .cena-nome b i { font-style: normal; padding: 6px 22px 2px; border-radius: 20px; background: var(--lima); color: var(--grafite); }
+    .cena-nome small { margin-top: 22px; margin-right: -.5em; font-size: 28px; font-weight: 500; letter-spacing: .5em; text-transform: uppercase; color: var(--cinza); }
+    .cena-frase { font-size: 34px; color: #fff; opacity: 0; transition: opacity .6s 1.1s; }
+    .cena-frase b { color: var(--lima); }
+    .cena.ativa .cena-frase { opacity: 1; }
+    .cena-chips { display: flex; gap: 14px; opacity: 0; transition: opacity .6s 1.3s; }
+    .cena.ativa .cena-chips { opacity: 1; }
+    .cena-chips span { padding: 12px 22px; border: 2px solid var(--lima); border-radius: 999px; color: var(--lima); font-size: 24px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="palco" data-palco>
+    <div class="fundo"></div>
+    <div class="canto"><svg viewBox="0 0 400 220"><use href="#moto" /></svg><b>GARAGEM<i>46</i></b></div>
+    <div class="legenda entrando" data-legenda><span class="tag" data-tag></span><h1 data-titulo></h1><p data-sub></p></div>
+    <div class="etapas" data-etapas></div>
+
+    <div class="celular">
+      <div class="celular-tela">
+        <div class="ilha"></div>
+        <div class="status"><span>9:41</span><span>5G <i></i></span></div>
+        <iframe data-cel title="Site no celular"></iframe>
+      </div>
+    </div>
+
+    <div class="janela">
+      <div class="janela-barra"><i></i><i></i><i></i><span>garagem46.pages.dev/#admin</span></div>
+      <div class="janela-tela"><iframe data-pc title="Site no computador"></iframe></div>
+    </div>
+
+    <div class="toque" data-toque>
+      <svg viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.6-4.3 2.9 6.6 3.1-1.4-2.9-6.5h6.4Z" fill="#fff" stroke="#191A23" stroke-width="1.6" stroke-linejoin="round" /></svg>
+    </div>
+
+    <div class="cena" data-cena="abertura">
+      <div class="fundo"></div>
+      <svg class="cena-moto" viewBox="0 0 400 220"><use href="#moto" /></svg>
+      <div class="cena-nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></div>
+      <p class="cena-frase">Agendamento online <b>em menos de 1 minuto</b></p>
+    </div>
+
+    <div class="cena" data-cena="fim">
+      <div class="fundo"></div>
+      <svg class="cena-moto" viewBox="0 0 400 220"><use href="#moto" /></svg>
+      <div class="cena-nome"><b>GARAGEM <i>46</i></b><small>motorcycle wash</small></div>
+      <div class="cena-chips"><span>Agenda online</span><span>Confirmação no WhatsApp</span><span>Painel da equipe</span></div>
+    </div>
+  </div>
+
+  <script>
+    // A marca vem do mesmo sprite do site (uma fonte só).
+    fetch('/src/partes/icones/icones.html').then((r) => r.text()).then((t) => document.body.insertAdjacentHTML('afterbegin', t));
+
+    const $ = (s) => document.querySelector(s);
+    const palco = $('[data-palco]');
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // API usada pelo roteiro (gravar-video.js)
+    window.V = {
+      async legenda(tag, titulo, sub, { pc = false } = {}) {
+        const el = $('[data-legenda]');
+        if (el.textContent.trim()) { el.classList.add('saindo'); await espera(260); }
+        el.classList.remove('saindo');
+        el.classList.add('entrando');
+        el.classList.toggle('pc', pc);
+        $('[data-tag]').textContent = tag;
+        $('[data-titulo]').innerHTML = titulo;
+        $('[data-sub]').textContent = sub || '';
+        el.getBoundingClientRect();
+        el.classList.remove('entrando');
+      },
+      etapas(total, feitas) {
+        $('[data-etapas]').innerHTML = Array.from({ length: total }, (_, i) => `<span class="${i < feitas ? 'ok' : ''}"></span>`).join('');
+      },
+      classe(nome, liga = true) { palco.classList.toggle(nome, liga); },
+      cena(nome, liga) { document.querySelector(`[data-cena="${nome}"]`).classList.toggle('ativa', liga); },
+      toque(x, y) {
+        const t = $('[data-toque]');
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+        t.classList.add('visivel');
+      },
+      async aperta() {
+        const t = $('[data-toque]');
+        t.classList.remove('onda'); t.getBoundingClientRect();
+        t.classList.add('aperta', 'onda');
+        await espera(140);
+        t.classList.remove('aperta');
+      },
+      escondeToque() { $('[data-toque]').classList.remove('visivel'); },
+    };
+  </script>
+</body>
+</html>

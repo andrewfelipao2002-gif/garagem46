@@ -1,0 +1,10 @@
+/* Faixa escura de diferenciais (no lugar da faixa de logos do Positivus). Rola de lado no celular. */
+.faixa { background: var(--grafite); color: var(--branco); }
+.faixa-lista {
+  display: flex; gap: 28px; margin: 0 auto; padding-block: 18px; list-style: none;
+  overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory;
+}
+.faixa-lista::-webkit-scrollbar { display: none; }
+.faixa-lista li { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 500; scroll-snap-align: start; }
+.faixa-lista .i { color: var(--lima); }
+@media (min-width: 1024px) { .faixa-lista { justify-content: space-between; } }

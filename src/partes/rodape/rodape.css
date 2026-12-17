@@ -1,0 +1,23 @@
+/* Rodapé escuro com cantos superiores arredondados (Positivus). */
+.rodape { margin-top: 80px; padding: 44px 0 28px; background: var(--grafite); color: var(--branco); border-radius: var(--r-card) var(--r-card) 0 0; }
+.rodape-topo { display: grid; gap: 22px; }
+.rodape-menu { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.rodape-menu a { min-height: 32px; text-decoration: underline; text-underline-offset: 4px; }
+.rodape-meio { display: grid; gap: 28px; margin-top: 36px; }
+.rodape-contato { display: grid; gap: 12px; }
+.rodape-contato p { display: flex; align-items: center; gap: 10px; }
+.rodape-contato .i { color: var(--lima); }
+.rodape-contato small { color: #9fa0ad; }
+.rodape-chamada { display: grid; gap: 16px; padding: 28px 24px; border-radius: 18px; background: var(--grafite-2); }
+.rodape-base {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 36px; padding-top: 24px;
+  border-top: 1px solid var(--linha-escura); color: var(--texto-claro-2); font-size: 14px;
+}
+.rodape-equipe { display: inline-flex; align-items: center; gap: 6px; color: var(--lima); }
+@media (min-width: 1024px) {
+  .rodape { margin-top: 120px; padding: 56px 0 40px; }
+  .rodape-topo { grid-template-columns: auto 1fr; align-items: center; }
+  .rodape-menu { justify-content: flex-end; gap: 36px; }
+  .rodape-meio { grid-template-columns: 1fr 1fr; align-items: center; margin-top: 56px; }
+  .rodape-chamada { padding: 40px; }
+}

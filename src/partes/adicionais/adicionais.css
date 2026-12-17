@@ -1,0 +1,19 @@
+/* Adicionais em cartões com selo de preço redondo (no lugar dos cards de equipe do Positivus). */
+.adicionais { display: grid; gap: 18px; }
+.adicional {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 16px;
+  padding: 20px 22px; border: 1px solid var(--grafite); border-radius: 28px; box-shadow: var(--sombra); background: var(--branco);
+}
+.adicional-preco {
+  grid-row: span 2; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%;
+  background: var(--lima); border: 1px solid var(--grafite); font-weight: 700; font-size: 15px; text-align: center; line-height: 1.05;
+}
+.adicional h3 { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.adicional-botao { justify-self: start; min-height: 44px; margin-top: 4px; padding: 8px 18px; font-size: 15px; }
+.adicional-botao .i { width: 18px; height: 18px; }
+.adicional-marcado { background: var(--lima); }
+.adicional-marcado .adicional-preco { background: var(--branco); }
+.adicional-marcado .adicional-botao { background: var(--branco); }
+.adicional-botao[disabled] { opacity: 1; cursor: default; border-style: dashed; }
+@media (min-width: 768px) { .adicionais { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .adicionais { grid-template-columns: repeat(3, 1fr); gap: 32px; } .adicional { padding: 26px 30px; } }

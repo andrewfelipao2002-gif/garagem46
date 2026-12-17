@@ -1,0 +1,27 @@
+<section class="secao contem" id="agendar">
+  <div class="secao-cab">
+    <h2><span class="tag">Agendar</span></h2>
+    <p>5 passos rápidos. Seu horário fica reservado assim que você concluir.</p>
+  </div>
+  <div class="agenda-bloco" data-agendamento>
+    <form class="assistente" novalidate>
+      <ol class="etapas" aria-label="Etapas do agendamento" data-etapas></ol>
+      <p class="assistente-aviso" role="status" aria-live="polite" data-aviso hidden></p>
+      <div class="etapa-palco" data-palco></div>
+      <!-- No celular este pé gruda na base da tela: total + botões sempre à mão. -->
+      <div class="assistente-pe" data-pe>
+        <div class="pe-resumo" data-pe-resumo></div>
+        <div class="pe-botoes">
+          <button type="button" class="botao botao-linha" data-voltar>Voltar</button>
+          <button type="submit" class="botao botao-escuro" data-avancar>Continuar</button>
+        </div>
+      </div>
+    </form>
+    <aside class="resumo" aria-label="Resumo do agendamento" data-resumo></aside>
+  </div>
+
+  <div class="meus" id="meus" data-meus hidden>
+    <h3>Meus agendamentos neste aparelho</h3>
+    <ul data-meus-lista></ul>
+  </div>
+</section>

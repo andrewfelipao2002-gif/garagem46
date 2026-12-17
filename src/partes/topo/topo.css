@@ -1,0 +1,35 @@
+/* Topo fixo: marca + menu. No celular o menu abre como gaveta embaixo do topo. */
+.topo {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.topo.rolou { border-bottom-color: var(--cinza-2); }
+.topo-linha { display: flex; align-items: center; justify-content: space-between; height: var(--topo-h); }
+.menu-abrir {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border: 1px solid var(--grafite); border-radius: 12px; background: var(--branco); cursor: pointer;
+}
+.menu {
+  position: fixed; inset: var(--topo-h) 0 auto 0;
+  display: none; flex-direction: column; gap: 4px;
+  padding: 16px 20px 24px; background: var(--branco);
+  border-bottom: 1px solid var(--grafite); box-shadow: var(--sombra);
+}
+.menu.aberto { display: flex; }
+.menu a:not(.botao) { padding: 14px 4px; font-size: 18px; text-decoration: none; border-bottom: 1px solid var(--cinza-2); }
+.menu .botao { margin-top: 12px; }
+
+@media (min-width: 1024px) {
+  .menu-abrir { display: none; }
+  .menu {
+    position: static; display: flex; flex-direction: row; align-items: center; gap: 32px;
+    padding: 0; border: 0; box-shadow: none; background: none;
+  }
+  .menu a:not(.botao) { padding: 6px 0; font-size: 17px; border: 0; }
+  .menu a:not(.botao):hover {
+    text-decoration: underline; text-decoration-color: var(--lima-escuro);
+    text-decoration-thickness: 3px; text-underline-offset: 6px;
+  }
+  .menu .botao { margin: 0 0 0 8px; }
+}
